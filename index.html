@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="description" content="Compare speech rendering methods in simulated food courts. Switch between aligned recordings to hear how perceptual equalization shapes a voice on open-ear smart glasses.">
+  <title>SAPE · Open-ear speech rendering</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <script defer src="catalog.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1.4 1.4 0 0 1 2.1-1.2l13.2 8a1.4 1.4 0 0 1 0 2.4l-13.2 8A1.4 1.4 0 0 1 6 20Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.5" stroke="none" fill="currentColor"/><rect x="14" y="3" width="5" height="18" rx="1.5" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 11V9q0-4 4-4h13m-3-3 3 3-3 3m4 5v2q0 4-4 4H4m3 3-3-3 3-3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 17v-6a9 9 0 0 1 18 0v6M3 13a1 1 0 0 1 1-1h3v9H6a3 3 0 0 1-3-3Zm18 0a1 1 0 0 0-1-1h-3v9h1a3 3 0 0 0 3-3Z"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 0 6M4 3v6h6"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 11v3m4-7v10m4-14v18m4-12v7m4-11v14m4-9v4"/></symbol>
+    <symbol id="i-spectrum" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h2m4 0h8m4 0h-1M3 18h12m3 0h3"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt=""> SAPE</a>
+    <nav aria-label="Sections"><a href="#listen">Listen</a><a href="#method">Method</a><a href="#results">Results</a></nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Open-ear smart glasses</p>
+        <h1>One voice in <em>a crowd.</em></h1>
+        <p>Smart glasses can replay a talker’s voice while the room reaches your ears directly. Speech-audibility perceptual equalization (SAPE) shapes the replayed voice to help you follow it in noise.</p>
+      </div>
+      <img src="glasses.svg" width="420" height="206" alt="Open-ear glasses with sound radiating from a speaker in the frame.">
+    </div>
+    <section id="listen" aria-label="Audio examples">
+      <div class="cue"><svg aria-hidden="true"><use href="#i-audio"/></svg><p>Start with the clean target at a low volume. Keep the volume fixed as you switch tracks.</p></div>
+      <div class="player">
+        <div class="select-row">
+          <div class="picker">
+            <button id="prev" class="icon" aria-label="Previous example" title="Previous example"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+            <div class="pick-wrap">
+              <select id="clip" aria-label="Example"></select>
+              <span aria-hidden="true" id="example">Example 01</span>
+              <svg aria-hidden="true"><use href="#i-drop"/></svg>
+            </div>
+            <button id="next" class="icon" aria-label="Next example" title="Next example"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+          <div class="stats"><span id="snr"></span><span id="ter"></span><span id="case"></span></div>
+          <div class="segment" role="group" aria-label="Audio set">
+            <button id="wav" aria-pressed="true">WAV <span>· Main</span></button>
+            <button id="mp3" aria-pressed="false">MP3 <span>· Ablations</span></button>
+          </div>
+        </div>
+        <div class="transport">
+          <button class="play" id="play" aria-label="Play" title="Play or pause (Space)"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <div class="timeline">
+            <div class="plot" id="plot">
+              <canvas id="wave" aria-hidden="true"></canvas>
+              <div class="cursor" id="cursor"></div>
+              <input id="seek" type="range" min="0" max="10" step="0.01" value="0" aria-label="Seek in seconds">
+              <div id="freq" hidden><span>8 kHz</span><span>4 kHz</span><span>0 Hz</span></div>
+            </div>
+            <div class="timebar">
+              <div class="clock"><span id="time">0:00.0</span> / <span id="duration">0:10.0</span></div>
+              <span id="status" role="status">Loading audio…</span>
+              <button type="button" class="link" id="viz" title="Switch between waveform and spectrogram"><svg aria-hidden="true"><use href="#i-spectrum"/></svg><span>Show spectrogram</span></button>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="restart" class="icon" aria-label="Return to start" title="Return to start"><svg aria-hidden="true"><use href="#i-restart"/></svg></button>
+            <button id="loop" class="icon" aria-label="Loop" title="Loop (L)" aria-pressed="false"><svg aria-hidden="true"><use href="#i-loop"/></svg></button>
+          </div>
+        </div>
+        <div class="buttons" id="buttons" role="group" aria-label="Select a synchronized track"></div>
+        <div class="current">
+          <p id="description" aria-live="polite"></p>
+          <div class="values" id="scores"></div>
+        </div>
+        <noscript>Please enable JavaScript to switch between the aligned recordings.</noscript>
+      </div>
+      <div class="player-notes">
+        <p>Quick switch &nbsp;<button id="quick-a" aria-keyshortcuts="a"><kbd>A</kbd><span id="compare">Unprocessed</span></button> &nbsp; <button id="quick-b" aria-keyshortcuts="b"><kbd>B</kbd>SAPE</button></p>
+        <details id="guide">
+          <summary>Example notes &amp; shortcuts</summary>
+          <div class="notes-body">
+            <p><strong>Listen for the target voice.</strong> Can you follow the words, and does the voice sound natural? In each example, all mixtures share the same room sound. Clean target plays the voice alone.</p>
+            <p><strong>Example selection.</strong> Both sets come from Test250, a collection of 250 simulated mixtures. The ten WAV examples were selected after evaluation for clear ESTOI differences, two from each of five noise ranges. The ten MP3 examples include four variants of SAPE. Cases 024 and 199 appear in both sets. Use one format at a time for comparisons.</p>
+            <p><strong>Reading the labels.</strong> SNR compares the target with environmental noise. The ratio to competing speech was set to the same value. TER compares the target with both sources of interference together before processing. ESTOI predicts intelligibility on a scale where higher is better. GLD measures the mean absolute change in the target’s A-weighted level. Flat uses one gain per clip set to the GLD of ASII-WF. Equal GLD need not imply equal loudness.</p>
+            <p><strong>Display.</strong> The waveform shows the current track’s peak envelope. The spectrogram shows energy by frequency, with brighter colors for stronger components. Each view keeps a common scale across the tracks in a clip. Scores refer to the original evaluation outputs. The player preserves the supplied audio levels.</p>
+            <p><strong>Keyboard.</strong> Press Space to play or pause, L to loop, and the left or right arrow to move one second. Number keys select tracks. A recalls the last alternative you selected and B selects SAPE. The arrow keys control a focused example picker or seek slider directly.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="method" class="article">
+      <div><p class="eyebrow">Method</p><h2>Where does the gain go?</h2></div>
+      <div class="body">
+        <p>In a simulated food court, two other talkers and eight noise sources compete with the target voice. Smart glasses can change how they replay that voice. The other sounds pass straight to the open ear.</p>
+        <p>Flat amplification boosts every part of the voice equally. SAPE predicts a different gain for each of 18 frequency bands and updates it as the speaker talks. During pauses, the gains return toward zero dB.</p>
+        <p>Training gives priority to speech cues at risk of being masked. The model learns to bring each band toward an audibility target that accounts for both the available gain and a limit on the average change in playback level.</p>
+        <details>
+          <summary>What each track contains</summary>
+          <dl id="systems">
+            <dt>Clean target</dt><dd>The replayed voice in isolation.</dd>
+            <dt>Unprocessed</dt><dd>The same voice mixed with competing speech and environmental noise.</dd>
+            <dt>Flat</dt><dd>A single gain set from ASII-WF’s level change for the clip.</dd>
+            <dt>ASII-WF</dt><dd>Water-filling distributes gain using an approximation to the Speech Intelligibility Index.</dd>
+            <dt>Masking (M0)</dt><dd>The same network trained with a masking loss over all frames and the original direction of frequency spreading.</dd>
+            <dt>SAPE (M5)</dt><dd>Activity control, revised masking spread and a penalty for falling short of the capped audibility target.</dd>
+          </dl>
+          <p>The MP3 set also includes four variants. M1 retains activity control (AG) alone, M2 omits Johnston-oriented spreading (JS), M3 omits the audibility term (AT) and M4b retains AT alone.</p>
+          <p>In these offline simulations, the rendered voice and masker are available separately. The direct target sets the playback reference level. Only the rendered target enters the mix.</p>
+        </details>
+      </div>
+    </section>
+    <section id="results" class="article">
+      <div><p class="eyebrow">Listening study</p><h2>Which voice did listeners prefer?</h2></div>
+      <div class="body">
+        <p>Sixteen participants picked the rendering that best balanced how easily they could follow the speaker and how natural the voice sounded. Each participant judged six pairs on seven scenes. Across 25 scenes, this yielded 672 choices at SNRs above −7.5 and up to −2.5 dB.</p>
+        <figure>
+          <figcaption>Preference for the first system in each pair</figcaption>
+          <div id="chart" role="table" aria-label="Observed preferences and Bradley–Terry estimates">
+            <div class="chart-row headings" role="row">
+              <span role="columnheader">Pair</span><span role="columnheader">Choices</span>
+              <div role="columnheader" class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+              <span role="columnheader">Model · 95% interval</span>
+            </div>
+          </div>
+          <div class="legend"><span><i class="solid"></i>Observed</span><span><i class="interval"></i>Bradley–Terry estimate and interval</span></div>
+          <p>WF denotes ASII-WF and M0 denotes the masking baseline. The model balances A/B position. The dashed line marks 50%. Pointwise 95% intervals come from 5,000 bootstrap refits that resampled participants and scenes independently.</p>
+        </figure>
+        <p>Listeners chose SAPE most often in each of its three comparisons. The reasons depended on the alternative. Against ASII-WF, <strong>55 of 100</strong> choices for SAPE cited a more natural voice. Against the masking baseline, <strong>54 of 93</strong> cited greater ease of following. These reasons explain a single choice. The three comparisons among the alternatives all had intervals spanning 50%.</p>
+      </div>
+    </section>
+    <section class="article">
+      <div><p class="eyebrow">Objective evaluation</p><h2>Beyond a flat boost</h2></div>
+      <div class="body">
+        <p>A separate test compared SAPE with uniform amplification over 5,200 mixtures from 200 scenes. Here Flat used SAPE’s level change on each clip. The player and the listening study use ASII-WF as the reference for Flat.</p>
+        <table>
+          <caption>Mean scores on the full evaluation</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">ESTOI</th><th scope="col">SIP</th><th scope="col">GLD</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Flat</th><td>0.200</td><td>0.213</td><td>7.61 dB</td></tr>
+            <tr><th scope="row">SAPE</th><td>0.332</td><td>0.373</td><td>7.65 dB</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">SIP measures the fraction of reference words recovered by automatic speech recognition on 5,174 scorable mixtures. Both SIP and ESTOI are objective measures. The player presents selected examples from a separate collection.</p>
+      </div>
+    </section>
+  </main>
+  <footer><p><strong>SAPE</strong>: Perceptual Equalization for Open-Ear Speech Rendering on Smart Glasses</p><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
