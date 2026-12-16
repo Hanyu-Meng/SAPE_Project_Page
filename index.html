@@ -91,7 +91,7 @@
           <div class="notes-body">
             <p><strong>Listen for the target voice.</strong> Can you follow the words, and does the voice sound natural? In each example, all mixtures share the same room sound. Clean target plays the voice alone.</p>
             <p><strong>Example selection.</strong> Both sets come from Test250, a collection of 250 simulated mixtures. The ten WAV examples were selected after evaluation for clear ESTOI differences, two from each of five noise ranges. The ten MP3 examples include four variants of SAPE. Cases 024 and 199 appear in both sets. Use one format at a time for comparisons.</p>
-            <p><strong>Reading the labels.</strong> SNR compares the target with environmental noise. The ratio to competing speech was set to the same value. TER compares the target with both sources of interference together before processing. ESTOI predicts intelligibility on a scale where higher is better. GLD measures the mean absolute change in the target’s A-weighted level. Flat uses one gain per clip set to the GLD of ASII-WF. Equal GLD need not imply equal loudness.</p>
+            <p><strong>Reading the labels.</strong> SNR compares the target with environmental noise. The ratio to competing speech was set to the same value. TER compares the target with both sources of interference together before processing. ESTOI predicts intelligibility on a scale where higher is better. GLD measures the mean absolute change in the target’s A-weighted level. Flat-W uses one gain per clip set to the GLD of ASII-WF. Equal GLD need not imply equal loudness.</p>
             <p><strong>Display.</strong> The waveform shows the current track’s peak envelope. The spectrogram shows energy by frequency, with brighter colors for stronger components. Each view keeps a common scale across the tracks in a clip. Scores refer to the original evaluation outputs. The player preserves the supplied audio levels.</p>
             <p><strong>Keyboard.</strong> Press Space to play or pause, L to loop, and the left or right arrow to move one second. Number keys select tracks. A recalls the last alternative you selected and B selects SAPE. The arrow keys control a focused example picker or seek slider directly.</p>
           </div>
@@ -110,7 +110,7 @@
           <dl id="systems">
             <dt>Clean target</dt><dd>The replayed voice in isolation.</dd>
             <dt>Unprocessed</dt><dd>The same voice mixed with competing speech and environmental noise.</dd>
-            <dt>Flat</dt><dd>A single gain set from ASII-WF’s level change for the clip.</dd>
+            <dt>Flat-W</dt><dd>A single gain set from ASII-WF’s level change for the clip.</dd>
             <dt>ASII-WF</dt><dd>Water-filling distributes gain using an approximation to the Speech Intelligibility Index.</dd>
             <dt>Masking (M0)</dt><dd>The same network trained with a masking loss over all frames and the original direction of frequency spreading.</dd>
             <dt>SAPE (M5)</dt><dd>Activity control, revised masking spread and a penalty for falling short of the capped audibility target.</dd>
@@ -134,7 +134,7 @@
             </div>
           </div>
           <div class="legend"><span><i class="solid"></i>Observed</span><span><i class="interval"></i>Bradley–Terry estimate and interval</span></div>
-          <p>WF denotes ASII-WF and M0 denotes the masking baseline. The model balances A/B position. The dashed line marks 50%. Pointwise 95% intervals come from 5,000 bootstrap refits that resampled participants and scenes independently.</p>
+          <p>WF denotes ASII-WF, M0 the masking baseline and Flat-W the gain matched to WF. The model balances A/B position. The dashed line marks 50%. Pointwise 95% intervals come from 5,000 bootstrap refits that resampled participants and scenes independently.</p>
         </figure>
         <p>Listeners chose SAPE most often in each of its three comparisons. The reasons depended on the alternative. Against ASII-WF, <strong>55 of 100</strong> choices for SAPE cited a more natural voice. Against the masking baseline, <strong>54 of 93</strong> cited greater ease of following. These reasons explain a single choice. The three comparisons among the alternatives all had intervals spanning 50%.</p>
       </div>
@@ -142,12 +142,12 @@
     <section class="article">
       <div><p class="eyebrow">Objective evaluation</p><h2>Beyond a flat boost</h2></div>
       <div class="body">
-        <p>A separate test compared SAPE with uniform amplification over 5,200 mixtures from 200 scenes. Here Flat used SAPE’s level change on each clip. The player and the listening study use ASII-WF as the reference for Flat.</p>
+        <p>A separate test compared SAPE with uniform amplification over 5,200 mixtures from 200 scenes. Here Flat-S used SAPE’s level change on each clip. The player and the listening study use ASII-WF as the reference for Flat-W.</p>
         <table>
           <caption>Mean scores on the full evaluation</caption>
           <thead><tr><th scope="col">System</th><th scope="col">ESTOI</th><th scope="col">SIP</th><th scope="col">GLD</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Flat</th><td>0.200</td><td>0.213</td><td>7.61 dB</td></tr>
+            <tr><th scope="row">Flat-S</th><td>0.200</td><td>0.213</td><td>7.61 dB</td></tr>
             <tr><th scope="row">SAPE</th><td>0.332</td><td>0.373</td><td>7.65 dB</td></tr>
           </tbody>
         </table>

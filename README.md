@@ -12,7 +12,7 @@ Start at low volume with the clean target. Keep the volume fixed and switch trac
 | --- | --- |
 | Space | Play or pause |
 | A / B | Last alternative / SAPE |
-| 1–6 | Clean target, Unprocessed, Flat, ASII-WF, Masking, SAPE |
+| 1–6 | Clean target, Unprocessed, Flat-W, ASII-WF, Masking, SAPE |
 | 7, 8, 9, 0 | M1, M2, M3, M4b in the MP3 set |
 | Left / right | Seek by one second |
 | L | Toggle looping |
@@ -25,7 +25,7 @@ A focused selector or slider uses its usual keyboard controls. Playback switches
 - The MP3 set contains 10 examples with ten tracks each, including four model variants. Cases 024 and 199 appear in both sets, giving 18 distinct Test250 cases. Use one encoding at a time for comparisons.
 - The files in `audio/` are per-example JavaScript wrappers around the original Base64-encoded audio bytes. Only the selected example loads. This layout supports direct local opening without a build step or a server.
 - `catalog.js` provides case labels, SNR, TER, ESTOI and GLD for the original evaluation outputs. The listening study uses 672 central judgments from 16 participants across 25 scenes. Its results summarize the study as a whole.
-- For the audio tracks and the listening test, Flat uses the per-clip global level difference (GLD) of ASII-WF. For the separate objective comparison across 5,200 mixtures, Flat uses the per-clip GLD of SAPE. Matching GLD does not ensure equal perceived loudness.
+- For the audio tracks and the listening test, Flat-W uses the per-clip global level difference (GLD) of ASII-WF. For the separate objective comparison across 5,200 mixtures, Flat-S uses the per-clip GLD of SAPE. Matching GLD does not ensure equal perceived loudness.
 
 ## Hosting and reuse
 

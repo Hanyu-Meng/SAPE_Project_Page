@@ -9,7 +9,7 @@
   const tracks = {
     clean: ['Clean target','Listen for this voice in each of the mixtures.'],
     unproc: ['Unprocessed','The target voice and room sound before equalization.'],
-    flat: ['Flat','One gain for the entire clip, matched to ASII-WF’s GLD.'],
+    flat: ['Flat-W','One gain for the entire clip, matched to ASII-WF’s GLD.'],
     wf: ['ASII-WF','Water-filling distributes gain across frequency bands.'],
     m0: ['Masking','M0 learns to mask competing sounds across all frames.'],
     sape: ['SAPE','M5 adapts the gain to speech activity and audibility in each band.'],
@@ -313,8 +313,8 @@
   // All six comparisons use the same 672 central decisions.
   const rows = [
     ['SAPE / WF',100,88.7,78.2,95.4],['SAPE / M0',93,82.3,73.3,90.6],
-    ['SAPE / Flat',89,81.1,69.1,91.1],['M0 / WF',74,62.8,45.5,78.3],
-    ['M0 / Flat',51,48.1,32.1,64.4],['Flat / WF',69,64.6,47.0,80.0]
+    ['SAPE / Flat-W',89,81.1,69.1,91.1],['M0 / WF',74,62.8,45.5,78.3],
+    ['M0 / Flat-W',51,48.1,32.1,64.4],['Flat-W / WF',69,64.6,47.0,80.0]
   ];
   for(const [pair,count,bt,lo,hi] of rows) {
     const row = document.createElement('div');
